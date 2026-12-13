@@ -1,5 +1,5 @@
 # Porjekt na JIMPY
 ## Autorzy
-Krystian Zbikowski - eliminate()
+Krystian Zbikowski - eliminate() \
 Kacper Stolarski - backsubst()
 
