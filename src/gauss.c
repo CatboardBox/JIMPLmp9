@@ -8,8 +8,6 @@
 */
 
 void subrow(double *rowm, double *rows, int l, double mul){
-	if (mul == -1) {mul = 1.0;}
-
 	for (int i = 0; i < l; i++){
 		*(rowm+i) -= *(rows+i) * mul;
 	}
