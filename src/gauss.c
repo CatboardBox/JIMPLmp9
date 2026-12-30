@@ -36,12 +36,12 @@ int eliminate(Matrix *mat, Matrix *b){
 		for (int x=r+1; x < mat->r; x++){
 			if (fabs(mat->data[x][r]) > max) {
 				max = fabs(mat->data[x][r]);
-				max_n = r+x;
+				max_n = x;
 			}
 		}
 		if (max_n != r) {
-			change_order(mat->data[r], mat->data[max_n], mat->r - r);
-			change_order(b->data[r], b->data[max_n], b->r - r);
+			change_order(mat->data[r], mat->data[max_n], mat->c);
+			change_order(b->data[r], b->data[max_n], b->c);
 		}
 
 		for(int i=r+1; i < mat->r; i++){
