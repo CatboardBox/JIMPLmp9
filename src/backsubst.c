@@ -1,5 +1,5 @@
 #include "backsubst.h"
-
+#include <math.h>
 /*
 * Zwraca 0 - wsteczne podstawienie zakonczone sukcesem
 * Zwraca 1 - błąd dzielenia przez 0 (element na diagonali = 0)
@@ -7,18 +7,22 @@
 */
 
 int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-	/*
-	* Tutaj należy umieścić właściwą implemntację.
-	*/
 
-	/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
+	int i, j;
+	double suma;
 
-	int i;
-	for (i =0; i < x->r; i++) {
-		x->data[i][0] = b->data[i][0];
+	for (i = x->r - 1; i >= 0; i--) {
+		if (fabs(mat->data[i][i]) < 1e-10) {
+			return 1;
+		}
+
+		suma = b->data[i][0];
+		for (j = i + 1; j < x->r; j++) {
+			suma = suma - mat->data[i][j] * x->data[j][0];
+		}
+		x->data[i][0] = suma / mat->data[i][i];
 	}
 
 	return 0;
 }
-
 
