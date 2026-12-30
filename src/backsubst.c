@@ -15,7 +15,6 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 		if (fabs(mat->data[i][i]) < 1e-10) {
 			return 1;
 		}
-
 		suma = b->data[i][0];
 		for (j = i + 1; j < x->r; j++) {
 			suma = suma - mat->data[i][j] * x->data[j][0];
